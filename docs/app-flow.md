@@ -16,30 +16,38 @@ Open page
   → Hero
   → Marquees
   → House rule manifesto
-  → Menu introduction → Six cocktail cards → Book a table
+  → Tonight's pour: six drinks shown one at a time (pinned)
+  → Menu introduction → Six cocktail cards (each opens the drink dialog) → Book a table
   → Ritual: Muddle → Squeeze → Shake → Garnish
-  → Visit: hours, address, call-ahead information
+  → Let the lemon pick: three-question drink finder
+  → Visit: hours, address, call-ahead information, booking form
   → Footer
 ```
 
-The header gives direct links to Menu, Ritual, and Visit. Its brand link returns to `#top`. With motion active, anchor clicks use Lenis scrolling if available and native smooth scrolling otherwise. In the early-return path, anchors use the browser's default behavior.
+The header gives direct links to Menu, Ritual, Visit, and Book. The hero has its own **Book a table** button, and a floating Book button appears between the hero and the booking form (hidden over the menu). Its brand link returns to `#top`. With motion active, anchor clicks use Lenis scrolling if available and native smooth scrolling otherwise. In the early-return path, anchors use the browser's default behavior.
 
 ## Menu browsing
 
 In the animated experience, vertical scrolling pins the menu section and slides its track left to expose the remaining cards. The progress line follows scroll progress. Each card displays its number, ABV, image, name, ingredients, serving style, and price.
 
-On fine-pointer devices, hovering a card tilts it and expands the custom cursor to show the card's ABV. Leaving the card resets its tilt and collapses the cursor. The same ABV is already printed on the card.
+On fine-pointer devices, hovering a card tilts it and expands the custom cursor to show "View". Leaving the card resets its tilt and collapses the cursor. Each card also shows a "View +" mark so touch visitors know it opens.
+
+Clicking a card (or pressing Enter or Space on it) opens the full-screen drink dialog with a circle wipe. Previous/Next or the arrow keys step through drinks; Close or Esc returns focus to the card.
 
 With reduced motion enabled, the menu is an ordinary horizontally scrollable area. If the animation libraries fail instead, this overflow rule is not enabled; the later cards may be clipped.
 
-## Visit action
+## Drink finder
 
-The menu's **Book a table** link navigates to Visit. The visitor can read the hours, address, and instruction to call ahead for tables of six or more. There is no form, booking confirmation, availability lookup, or server request. The displayed phone number must be dialed manually.
+Three questions (night, strength, taste) score the six drinks and show the best match in its own color. **See the drink** opens the drink dialog; **Start over** resets the quiz.
+
+## Booking
+
+Every **Book a table** link scrolls to the booking form under Visit. Times follow the opening hours (Monday closed, last seating one hour before close, same-day times start 30 minutes from now). A valid submission shows a short loading state on the button, then a demo confirmation. Nothing is sent, reserved, or stored. Tables for six or more are asked to call; the phone number must be dialed manually.
 
 ## Scroll and pointer states
 
 - With Lenis active, the header gains a translucent background after 40px of scroll. It hides when scrolling down past 240px and returns when scrolling up or near the top.
 - The hero pins while its text lines move apart and its artwork transforms.
 - The ritual panels stack with shrinking and dimming effects as subsequent panels arrive.
-- Fine-pointer movement drives hero parallax, card tilt, the magnetic Visit button, and the decorative cursor.
+- Fine-pointer movement drives hero parallax, card tilt, the magnetic Book buttons, and the decorative cursor.
 - Reloading reconstructs the page and animation state. No application preferences or visitor records are saved.

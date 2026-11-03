@@ -16,22 +16,27 @@ Serve the project with Live Server or `python3 -m http.server 5500`, then open t
 
 ## Navigation and scrolling
 
-- [ ] The brand link reaches the top; Menu, Ritual, and Visit reach their sections.
+- [ ] The brand link reaches the top; Menu, Ritual, Visit, and Book reach their sections.
 - [ ] With Lenis loaded, the header changes background after scrolling and hides/reappears with scroll direction.
 - [ ] The hero pins and releases without covering later content.
 - [ ] Vertical scrolling reveals all six menu cards and the menu-end link, then releases the menu pin.
 - [ ] The menu progress line follows the horizontal track.
-- [ ] Book a table reaches Visit without presenting a booking form or confirmation.
+- [ ] Every Book a table control (hero, floating button, menu end, nav) reaches the booking form.
+- [ ] The floating Book button appears after the hero, hides over the menu, and hides once the booking form is on screen.
+- [ ] Booking: Monday shows Closed; Saturday times run 4 pm to midnight; a valid submission shows "Holding your table…" then a demo confirmation.
+- [ ] Tonight's pour steps through all six drinks, then releases the pin.
+- [ ] The quiz returns a drink after three answers; See the drink opens that drink's dialog; Start over resets.
 - [ ] Ritual panels stack in order, and Visit remains reachable after the final panel.
 - [ ] Resizing or rotating the viewport preserves access to every menu card and Visit.
 
 ## Pointer, mobile, and keyboard
 
-- [ ] On a fine-pointer device, card tilt resets on pointer leave and the cursor shows the correct ABV.
+- [ ] On a fine-pointer device, card tilt resets on pointer leave and the cursor shows "View".
+- [ ] Clicking a card opens the drink dialog; Previous/Next and arrow keys step drinks; Close and Esc return focus to the card; Tab stays inside the dialog.
 - [ ] Hero parallax and the magnetic button do not prevent clicking links.
 - [ ] At 760px and below, navigation fits, Visit uses one column, and card text remains readable.
 - [ ] On a touch device, vertical scrolling can reveal every card without pointer effects.
-- [ ] Tab focus is visible; all links activate with Enter.
+- [ ] Tab focus is visible, including the cream ring in the blue quiz section; all links activate with Enter.
 - [ ] A keyboard-only visitor can inspect every card and reach Visit. Record any inability to reach off-screen cards as an issue.
 - [ ] At 200% zoom, headings, ingredients, navigation, and visiting information remain usable.
 - [ ] Screen-reader output gives meaningful section names and cocktail image alternatives without announcing decorative artwork.

@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-Leemo Cocktails is a static, single-page cocktail bar presentation. It runs entirely in the browser and provides navigation, menu browsing, brand storytelling, and visiting information. It has no reservation service or customer account workflow.
+Leemo Cocktails is a static, single-page cocktail bar presentation. It runs entirely in the browser and provides navigation, menu browsing, a drink detail dialog, a drink-finder quiz, brand storytelling, visiting information, and a demo booking form. It has no reservation service or customer account workflow.
 
 ## Runtime requirements
 
@@ -62,13 +62,13 @@ For reduced motion, CSS makes ritual panels non-sticky and enables horizontal ov
 
 ## Accessibility and state
 
-The source includes an English document language, viewport settings, labeled navigation and sections, semantic articles, cocktail image alternatives, visible keyboard focus outlines, and hidden decorative artwork. Menu details remain visible without the custom ABV cursor. These provisions do not establish full accessibility compliance; keyboard access to the horizontal content and visual contrast need browser review.
+The source includes an English document language, viewport settings, labeled navigation and sections, semantic articles, cocktail image alternatives, visible keyboard focus outlines, and hidden decorative artwork. Menu details remain visible without the custom View cursor. The drink dialog traps focus and closes with Esc, and the focus ring switches to cream on dark sections. These provisions do not establish full accessibility compliance; keyboard access to the horizontal content and visual contrast need browser review.
 
-State is limited to in-memory animation values, pointer positions, and scroll position. There are no application forms, cookies, localStorage calls, or fetch requests. External font and script downloads still occur when the page is loaded online.
+State is limited to in-memory animation values, pointer positions, and scroll position. The booking form validates locally and shows a demo confirmation; nothing is sent. There are no cookies, localStorage calls, or fetch requests. External font and script downloads still occur when the page is loaded online.
 
 ## Known limitations
 
-- “Book a table” only links to `#visit`.
+- “Book a table” opens a demo booking form. It checks the opening hours and validates locally, but sends nothing and reserves nothing.
 - No JavaScript means no generated cocktail cards or SVG lemon artwork.
 - Missing GSAP/ScrollTrigger skips motion, but normal-motion CSS leaves the menu overflow hidden and may clip later cards.
 - Missing Lenis disables header scroll-state updates and velocity-driven marquee variation.
