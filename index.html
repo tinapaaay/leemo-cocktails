@@ -114,7 +114,8 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 
 /* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:grid;grid-template-rows:1fr auto;
+/* paper background: the pinned hero is its own layer, and the pour video's multiply blend needs a backdrop inside it */
+.hero{position:relative;background:var(--paper);height:100vh;height:100svh;min-height:560px;overflow:hidden;display:grid;grid-template-rows:1fr auto;
   padding-top:calc(78px + env(safe-area-inset-top,0px));padding-bottom:22px}
 .hero-lines{position:relative;z-index:1;align-self:center}
 .line{display:flex;justify-content:space-between;font-family:var(--display);font-size:min(15.5vw,15vh);line-height:.86;letter-spacing:-.015em;white-space:nowrap;will-change:transform}
@@ -123,7 +124,16 @@ a{color:inherit}
 .hero-shadow{position:absolute;z-index:2;right:50%;top:52%;width:70%;height:min(22vh,26vw);transform-origin:right center;
   background:linear-gradient(90deg,color-mix(in srgb,var(--shade) 50%,transparent),var(--shade));filter:blur(5px);mix-blend-mode:multiply;pointer-events:none}
 .hero-glass{position:absolute;z-index:3;left:50%;top:50%;width:min(28vw,44vh)}
-.hero-glass img{display:block;width:100%;height:auto;filter:var(--shadow-3)}
+.hero-glass img{display:block;width:100%;height:auto;filter:var(--shadow-3);transition:opacity var(--dur-1)}
+/* the pour video: graded to a white background, then multiplied onto the page so the white drops out
+   and the words show through. Soft radial mask fades whatever tint is left at the edges. */
+.hero-pour{position:absolute;left:50%;top:52%;width:132%;height:auto;aspect-ratio:694/1040;transform:translate(-50%,-50%);
+  opacity:0;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 54%,#000 66%,transparent 97%);
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 54%,#000 66%,transparent 97%)}
+.hero-glass.is-pouring{mix-blend-mode:multiply}
+.hero-glass.is-pouring .hero-pour{opacity:1}
+.hero-glass.is-pouring img{opacity:0}
 .hero-lemon{position:absolute;z-index:4;left:69%;top:67%;width:min(21vw,32vh)}
 html:not(.anim) .hero-glass,html:not(.anim) .hero-lemon{transform:translate(-50%,-50%)}
 html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
@@ -407,7 +417,8 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
       <div class="line"><span class="w" data-split>Drink</span><span class="w" data-split>Well</span></div>
     </h1>
     <div class="hero-shadow" aria-hidden="true"></div>
-    <div class="hero-glass" aria-hidden="true"><div class="gi"><img src="img/1.png" alt="" fetchpriority="high"></div></div>
+    <div class="hero-glass" aria-hidden="true"><div class="gi"><img src="img/1.png" alt="" fetchpriority="high">
+      <video class="hero-pour" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"><source src="hero-pour.mp4" type="video/mp4"></video></div></div>
     <div class="hero-lemon" aria-hidden="true"><div class="li"></div></div>
     <div class="hero-foot">
       <span>Based in<br>Santa Barbara</span>
@@ -978,7 +989,7 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
   const prog = { v: 0 };
   const render = () => count.textContent = String(Math.round(prog.v)).padStart(3, '0');
   const imgs = [...document.images];
-  const total = imgs.length + 1;
+  const total = imgs.length + 2; // images, fonts, hero video
   let loaded = 0;
   const bump = () => { loaded++; gsap.to(prog, { v: loaded / total * 100, duration: .6, ease: 'power2.out', overwrite: true, onUpdate: render }); };
   const waits = imgs.map(img => img.complete ? (bump(), Promise.resolve()) : new Promise(r => {
@@ -987,13 +998,29 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
     img.addEventListener('error', f, { once: true });
   }));
   waits.push((document.fonts ? document.fonts.ready : Promise.resolve()).then(bump));
+  // the hero pour counts as loading too, so it can start the moment the loader lifts
+  const pour = document.querySelector('.hero-pour');
+  if (pour) waits.push(new Promise(r => {
+    const f = () => { bump(); r(); };
+    if (pour.readyState >= 3) return f();
+    pour.addEventListener('canplaythrough', f, { once: true });
+    pour.addEventListener('error', f, { once: true });
+    pour.querySelector('source').addEventListener('error', f, { once: true });
+  }));
+  // plays once and holds on the last frame (no loop); if autoplay is blocked the photo stays
+  const playPour = () => {
+    if (!pour) return;
+    pour.currentTime = 0;
+    const p = pour.play();
+    if (p && p.then) p.then(() => pour.closest('.hero-glass').classList.add('is-pouring')).catch(() => {});
+  };
   const spin = gsap.to('.loader-lemon', { rotate: 360, duration: 2.2, ease: 'none', repeat: -1 });
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let started = false;
   const go = () => {
     if (started) return; started = true;
     gsap.to(prog, { v: 100, duration: .45, ease: 'power2.inOut', overwrite: true, onUpdate: render,
-      onComplete: () => { spin.kill(); intro.play(); } });
+      onComplete: () => { spin.kill(); intro.play(); playPour(); } });
   };
   Promise.race([Promise.all([...waits, wait(1300)]), wait(6000)]).then(go);
 
@@ -1017,6 +1044,37 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
       const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
       gx(nx * -28); gy(ny * -18); lx(nx * 46); ly(ny * 32); sx(nx * -40);
     });
+
+    // hero words lean away from the cursor, then spring back (mouse only; reduced motion never gets here)
+    const words = gsap.utils.toArray('.hero .w').map(el => ({ el, x: 0, y: 0, vx: 0, vy: 0 }));
+    const RADIUS = 200, PUSH = 38, STIFF = 0.07, DAMP = 0.8;
+    const hero = document.querySelector('.hero');
+    let mx = -1e4, my = -1e4, running = false;
+    const tick = () => {
+      // read every position first, then write, so the browser lays out once per frame
+      const centers = words.map(w => {
+        const r = w.el.getBoundingClientRect();
+        return [r.left + r.width / 2 - w.x, r.top + r.height / 2 - w.y];
+      });
+      let moving = false;
+      words.forEach((w, i) => {
+        const dx = centers[i][0] - mx, dy = centers[i][1] - my;
+        const d = Math.hypot(dx, dy) || 1;
+        const f = d < RADIUS ? (1 - d / RADIUS) ** 2 * PUSH : 0;
+        w.vx = (w.vx + ((dx / d) * f - w.x) * STIFF) * DAMP;
+        w.vy = (w.vy + ((dy / d) * f - w.y) * STIFF) * DAMP;
+        w.x += w.vx; w.y += w.vy;
+        if (Math.abs(w.x) + Math.abs(w.y) + Math.abs(w.vx) + Math.abs(w.vy) > 0.05) moving = true;
+        w.el.style.transform = `translate3d(${w.x.toFixed(2)}px,${w.y.toFixed(2)}px,0)`;
+      });
+      running = moving;
+      if (running) requestAnimationFrame(tick);
+    };
+    const wake = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+    hero.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; wake(); });
+    hero.addEventListener('pointerleave', () => { mx = my = -1e4; wake(); });
+    // the lines slide while the hero is pinned, so re-check the words on scroll too
+    if (lenis) lenis.on('scroll', () => { if (mx > -1e3) wake(); });
   }
 
   // marquee driven by scroll velocity

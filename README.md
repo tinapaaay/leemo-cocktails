@@ -6,7 +6,7 @@ A responsive cocktail bar landing page with a cream-paper background, blue typog
 
 ## Features
 
-- Opening counter that follows real image and font loading, then layered hero artwork with a **Book a table** button
+- Opening counter that follows real image and font loading, then a hero pour video that plays once and holds on the full glass, with a **Book a table** button
 - Fixed navigation linking to Menu, Ritual, Visit, and Book, plus a scroll progress line
 - A floating **Book a table** button between the hero and the booking form (hidden over the menu)
 - Two scrolling marquees and a word-by-word manifesto reveal
@@ -17,7 +17,7 @@ A responsive cocktail bar landing page with a cream-paper background, blue typog
 - Four stacking ritual panels: Muddle, Squeeze, Shake, and Garnish
 - **Let the lemon pick**: a three-question quiz that recommends a drink
 - Opening hours, address, call-ahead information, and a booking form that knows the opening hours (demo only)
-- Pointer effects including card tilt, hero parallax, magnetic buttons, and a "View" cursor
+- Pointer effects including hero words that lean away from the cursor, card tilt, hero parallax, magnetic buttons, and a "View" cursor
 - A mobile layout at 760px and below, plus reduced-motion handling
 
 ## Built with
@@ -44,8 +44,10 @@ Visit [localhost:5500](http://localhost:5500). Stop the server with Ctrl+C. Inte
 leemo-cocktails/
 ├── index.html          # Markup, styles, drink data, rendering, and motion
 ├── DESIGN.md           # Design system (Google DESIGN.md format)
+├── hero-pour.mp4          # hero video, web encode (H.264, 694×1040, ~0.7 MB)
+├── hero-pour-original.mp4 # untouched 1080p source
 ├── img/
-│   ├── 1.png           # Leemo Sunset and hero image
+│   ├── 1.png           # Leemo Sunset, and the hero fallback if the video can't play
 │   ├── 2.png           # Burnt Orange Sour
 │   ├── 3.png           # Cucumber Martini
 │   ├── 4.png           # Mission Paloma
@@ -93,7 +95,7 @@ Drink content is inserted using HTML template strings. Keep it as trusted projec
 
 ## Deploy
 
-Upload `index.html` and the complete `img/` folder to a static web host, keeping the same relative paths and filename case. There is no backend, database, build output, or environment-variable configuration. Check that the host permits the external script and font origins, then use [the testing checklist](TESTING.md) on the deployed URL. This repo publishes with GitHub Pages from the `main` branch root.
+Upload `index.html`, `hero-pour.mp4` and the complete `img/` folder to a static web host, keeping the same relative paths and filename case. There is no backend, database, build output, or environment-variable configuration. Check that the host permits the external script and font origins, then use [the testing checklist](TESTING.md) on the deployed URL. This repo publishes with GitHub Pages from the `main` branch root.
 
 ## Current scope and limitations
 
@@ -116,6 +118,6 @@ The page is a static presentation with inline CSS, drink data, rendering, and mo
 
 The current version also includes a drink-selection quiz and booking UI; these are frontend interactions. There is no reservation API, ordering backend, payment processing, or account system. Keep data used in HTML templates trusted.
 
-For local development, run `python3 -m http.server 5500` from this folder and open [localhost:5500](http://localhost:5500). Deploy the HTML and complete `img/` folder together.
+For local development, run `python3 -m http.server 5500` from this folder and open [localhost:5500](http://localhost:5500). Deploy the HTML, `hero-pour.mp4` and the complete `img/` folder together.
 
 Before release, check menu scrolling, quiz outcomes, booking feedback, keyboard access, phone width, reduced motion, missing-CDN behavior, and image loading on the deployed URL. This checklist does not imply those checks have already passed.

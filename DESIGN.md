@@ -287,6 +287,8 @@ Circles are reserved for the lemon artwork, the cursor and the small icon rings.
 
 **Floating Book button.** The same button fixed bottom right (bottom center on phones), shown only between the hero and the booking form and hidden over the menu, where it would cover prices. Removed from the tab order while hidden.
 
+**Hero pour.** The hero glass is a short video (`hero-pour.mp4`, 694×1040, no audio) that plays once as the loader lifts and holds on the full glass. The footage is graded so its backdrop is pure white, then laid on the page with `mix-blend-mode: multiply`: white drops out to paper, and the hero words overprint the glass like a second ink. A soft radial mask fades what tint is left at the edges, so there is never a box. The cut-out photo (`img/1.png`) stays underneath as the fallback for blocked autoplay, reduced motion and no JavaScript. The hero has its own paper background because, once pinned, it is its own layer and the blend needs something to multiply onto.
+
 **Chip (`chip`, `chip-on-ink`).** Outline pill for secondary and repeated choices: quiz answers, Previous/Next, Close, Start over. On paper or tints it fills with deep ink on hover; on the ink band it fills with paper.
 
 **Drink card (`card-*`).** A tinted panel with number and ABV on top, the cut-out photo, the name in headline-md, a hairline recipe table and the price. The whole card is a button that opens the drink dialog; a "View ⊕" mark says so on touch screens.
@@ -299,7 +301,7 @@ Circles are reserved for the lemon artwork, the cursor and the small icon rings.
 
 **Focus.** A 2px ring in the current section's focus color, 3px off the element: ink on paper and tints, paper on the ink band. The floating button has a two-tone ring because it crosses both.
 
-**Motion.** Lenis smooth scroll with GSAP ScrollTrigger. Two easings: `expo.out` / `cubic-bezier(.2,.8,.2,1)` for things arriving, `expo.inOut` / `cubic-bezier(.7,0,.2,1)` for wipes and swaps. Scroll-scrubbed scenes (hero coming apart, pour reel, horizontal menu, stacking panels) carry the story. **Not animated:** body text, recipe tables, prices, form fields and the visit details — they are read, not watched. Everything respects `prefers-reduced-motion`, which drops smooth scroll and the pinned scenes and lets the menu scroll sideways.
+**Motion.** Lenis smooth scroll with GSAP ScrollTrigger. Two easings: `expo.out` / `cubic-bezier(.2,.8,.2,1)` for things arriving, `expo.inOut` / `cubic-bezier(.7,0,.2,1)` for wipes and swaps. Scroll-scrubbed scenes (hero coming apart, pour reel, horizontal menu, stacking panels) carry the story. **Not animated:** body text, recipe tables, prices, form fields and the visit details — they are read, not watched. On mouse pointers the hero words lean up to ~38px away from a cursor within 200px and spring back when it leaves (transforms on a `requestAnimationFrame` spring, off on touch). Everything respects `prefers-reduced-motion`, which drops smooth scroll and the pinned scenes and lets the menu scroll sideways.
 
 ## Do's and Don'ts
 
