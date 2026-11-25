@@ -47,7 +47,8 @@ leemo-cocktails/
 ├── hero-pour.mp4          # hero video, web encode (H.264, 694×1040, ~0.7 MB)
 ├── hero-pour-original.mp4 # untouched 1080p source
 ├── img/
-│   ├── 1.png           # Leemo Sunset, and the hero fallback if the video can't play
+│   ├── hero-pour-poster.jpg # hero still: the pour's last frame, shown before and instead of the video
+│   ├── 1.png           # Leemo Sunset
 │   ├── 2.png           # Burnt Orange Sour
 │   ├── 3.png           # Cucumber Martini
 │   ├── 4.png           # Mission Paloma

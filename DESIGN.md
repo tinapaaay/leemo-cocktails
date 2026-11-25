@@ -265,7 +265,7 @@ Every shadow comes from one light, top right, so it falls down and to the left, 
 
 - **shadow-1** `drop-shadow(-10px 16px 14px / .22)` — small images (menu cards)
 - **shadow-2** `drop-shadow(-18px 24px 20px / .28)` — mid images (hero lemon, quiz result)
-- **shadow-3** `drop-shadow(-26px 32px 28px / .3)` — hero glass, pour stage, drink dialog
+- **shadow-3** `drop-shadow(-26px 32px 28px / .3)` — pour stage, drink dialog (the hero glass carries the real shadow filmed in its video)
 
 The one exception is the floating Book button, which really does sit above the page: `0 10px 30px` in ink at 28%. The hero's long diagonal cast shadow is art, painted with the `--shade` green-grey from the original poster.
 
@@ -279,7 +279,7 @@ Three shapes, each with a meaning:
 - **Panel (`panel`, 6px)** — color fields that hold content: drink cards, ritual panels, the quiz box. Just enough to read as a cut card, not a rounded app tile.
 - **None (`none`)** — form inputs, which are a single 1.5px ink underline with no box, like a line on a printed form.
 
-Circles are reserved for the lemon artwork, the cursor and the small icon rings. Borders are always 1px `currentColor` (chips, quiz box) or the `rule` hairline; never a colored border.
+Circles are reserved for the lemon artwork, the cursor and the small icon rings. The custom cursor exists only for a mouse: it is hidden on touch screens (`hover: none` / `pointer: coarse`). Borders are always 1px `currentColor` (chips, quiz box) or the `rule` hairline; never a colored border.
 
 ## Components
 
@@ -287,7 +287,7 @@ Circles are reserved for the lemon artwork, the cursor and the small icon rings.
 
 **Floating Book button.** The same button fixed bottom right (bottom center on phones), shown only between the hero and the booking form and hidden over the menu, where it would cover prices. Removed from the tab order while hidden.
 
-**Hero pour.** The hero glass is a short video (`hero-pour.mp4`, 694×1040, no audio) that plays once as the loader lifts and holds on the full glass. The footage is graded so its backdrop is pure white, then laid on the page with `mix-blend-mode: multiply`: white drops out to paper, and the hero words overprint the glass like a second ink. A soft radial mask fades what tint is left at the edges, so there is never a box. The cut-out photo (`img/1.png`) stays underneath as the fallback for blocked autoplay, reduced motion and no JavaScript. The hero has its own paper background because, once pinned, it is its own layer and the blend needs something to multiply onto.
+**Hero pour.** The hero glass is a short video (`hero-pour.mp4`, 694×1040, no audio) that plays once as the loader lifts and holds on the full glass. The footage is graded so its backdrop is pure white, then laid on the page with `mix-blend-mode: multiply`: white drops out to paper, and the hero words overprint the glass like a second ink. A soft radial mask fades what tint is left at the edges, so there is never a box. Its poster (`img/hero-pour-poster.jpg`, 44 KB, preloaded) is the same graded last frame, so the still and the end of the pour are one picture. The poster is the hero for reduced motion, blocked autoplay and no JavaScript, and on a slow connection: if the clip isn't fully buffered when the loader lifts, the pour is skipped rather than played stuttering. The pour is the star of the hero, so the lemon slice sits off to the right and only touches the coaster's shadow, never the glass. The hero has its own paper background because, once pinned, it is its own layer and the blend needs something to multiply onto.
 
 **Chip (`chip`, `chip-on-ink`).** Outline pill for secondary and repeated choices: quiz answers, Previous/Next, Close, Start over. On paper or tints it fills with deep ink on hover; on the ink band it fills with paper.
 

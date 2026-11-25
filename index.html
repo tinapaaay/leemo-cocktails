@@ -5,6 +5,7 @@
 <title>Leemo Cocktail Bar</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'><circle r='96' fill='%23e9a91f'/><circle r='84' fill='%23fbf3d6'/><circle r='76' fill='%23f6cf4f'/><path d='M0-76V76M-76 0H76M-54-54L54 54M54-54L-54 54' stroke='%23fbf3d6' stroke-width='8'/><circle r='12' fill='%23fbf3d6'/></svg>">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" as="image" href="img/hero-pour-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
@@ -124,17 +125,16 @@ a{color:inherit}
 .hero-shadow{position:absolute;z-index:2;right:50%;top:52%;width:70%;height:min(22vh,26vw);transform-origin:right center;
   background:linear-gradient(90deg,color-mix(in srgb,var(--shade) 50%,transparent),var(--shade));filter:blur(5px);mix-blend-mode:multiply;pointer-events:none}
 .hero-glass{position:absolute;z-index:3;left:50%;top:50%;width:min(28vw,44vh)}
-.hero-glass img{display:block;width:100%;height:auto;filter:var(--shadow-3);transition:opacity var(--dur-1)}
+.hero-glass .gi{position:relative;aspect-ratio:2/3}
 /* the pour video: graded to a white background, then multiplied onto the page so the white drops out
-   and the words show through. Soft radial mask fades whatever tint is left at the edges. */
-.hero-pour{position:absolute;left:50%;top:52%;width:132%;height:auto;aspect-ratio:694/1040;transform:translate(-50%,-50%);
-  opacity:0;pointer-events:none;
+   and the words show through. Soft radial mask fades whatever tint is left at the edges.
+   Its poster is the graded last frame, so the still and the end of the pour are the same picture. */
+.hero-glass{mix-blend-mode:multiply}
+.hero-pour{position:absolute;left:50%;top:52%;width:148%;height:auto;aspect-ratio:694/1040;transform:translate(-50%,-50%);
+  object-fit:cover;pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 54%,#000 66%,transparent 97%);
   mask-image:radial-gradient(ellipse 50% 50% at 50% 54%,#000 66%,transparent 97%)}
-.hero-glass.is-pouring{mix-blend-mode:multiply}
-.hero-glass.is-pouring .hero-pour{opacity:1}
-.hero-glass.is-pouring img{opacity:0}
-.hero-lemon{position:absolute;z-index:4;left:69%;top:67%;width:min(21vw,32vh)}
+.hero-lemon{position:absolute;z-index:4;left:73%;top:67%;width:min(21vw,32vh)}
 html:not(.anim) .hero-glass,html:not(.anim) .hero-lemon{transform:translate(-50%,-50%)}
 html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
 .hero-glass svg,.hero-lemon svg{display:block;width:100%;height:auto;overflow:visible}
@@ -342,6 +342,9 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
   display:grid;place-items:center;transition:width var(--dur-2) var(--ease-out),height var(--dur-2) var(--ease-out),background-color var(--dur-1)}
 .cursor span{font-size:var(--fs-label);color:var(--paper);opacity:0;transition:opacity var(--dur-1);letter-spacing:.06em}
 .cursor.big{width:84px;height:84px}
+/* mouse only: display:grid above would otherwise beat the hidden attribute, and touch screens showed the dot at 0,0 */
+.cursor[hidden]{display:none}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
 .cursor.big span{opacity:1}
 
 /* small screens */
@@ -350,7 +353,7 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
   .head-in .est{display:none}
   .line{font-size:min(19.5vw,15vh)}
   .hero-glass{width:min(46vw,36vh);top:50%}
-  .hero-lemon{width:min(30vw,30vh);left:74%;top:62%}
+  .hero-lemon{width:min(30vw,30vh);left:79%;top:64%}
   .hero-foot,.foot-meta{font-size:var(--fs-label)}
   .manifesto{grid-template-columns:1fr}
   .visit-grid{grid-template-columns:1fr}
@@ -417,8 +420,8 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
       <div class="line"><span class="w" data-split>Drink</span><span class="w" data-split>Well</span></div>
     </h1>
     <div class="hero-shadow" aria-hidden="true"></div>
-    <div class="hero-glass" aria-hidden="true"><div class="gi"><img src="img/1.png" alt="" fetchpriority="high">
-      <video class="hero-pour" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"><source src="hero-pour.mp4" type="video/mp4"></video></div></div>
+    <div class="hero-glass" aria-hidden="true"><div class="gi">
+      <video class="hero-pour" muted playsinline preload="auto" poster="img/hero-pour-poster.jpg" disablepictureinpicture tabindex="-1"><source src="hero-pour.mp4" type="video/mp4"></video></div></div>
     <div class="hero-lemon" aria-hidden="true"><div class="li"></div></div>
     <div class="hero-foot">
       <span>Based in<br>Santa Barbara</span>
@@ -1002,17 +1005,18 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
   const pour = document.querySelector('.hero-pour');
   if (pour) waits.push(new Promise(r => {
     const f = () => { bump(); r(); };
-    if (pour.readyState >= 3) return f();
+    if (pour.readyState >= 4) return f();
     pour.addEventListener('canplaythrough', f, { once: true });
     pour.addEventListener('error', f, { once: true });
     pour.querySelector('source').addEventListener('error', f, { once: true });
   }));
-  // plays once and holds on the last frame (no loop); if autoplay is blocked the photo stays
+  // plays once and holds on the last frame (no loop). If the whole clip isn't buffered yet (slow connection)
+  // or autoplay is blocked, the full-glass poster simply stays: a still beats a stuttering pour.
   const playPour = () => {
-    if (!pour) return;
+    if (!pour || pour.readyState < 4) return;
     pour.currentTime = 0;
     const p = pour.play();
-    if (p && p.then) p.then(() => pour.closest('.hero-glass').classList.add('is-pouring')).catch(() => {});
+    if (p && p.catch) p.catch(() => {});
   };
   const spin = gsap.to('.loader-lemon', { rotate: 360, duration: 2.2, ease: 'none', repeat: -1 });
   const wait = ms => new Promise(r => setTimeout(r, ms));
