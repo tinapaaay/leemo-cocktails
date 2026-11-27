@@ -4,6 +4,16 @@ A responsive cocktail bar landing page with a cream-paper background, blue typog
 
 **Live site:** [tinapaaay.github.io/leemo-cocktails](https://tinapaaay.github.io/leemo-cocktails/)
 
+![The hero: "Drink Live Drink" and "Well Well Well" in large blue serif type on either side of an orange cocktail being poured, with a lemon slice and a Book a table button](docs/screenshots/hero.webp)
+
+![The menu: drink cards for Leemo Sunset, Burnt Orange Sour and Blue Hour, each with an image, ingredient measures, ABV and price](docs/screenshots/menu.webp)
+
+<p>
+  <img src="docs/screenshots/drink.webp" alt="The drink dialog for Leemo Sunset, with a large photo, tasting note, ingredients, price and Previous and Next buttons" width="68%">
+  &nbsp;
+  <img src="docs/screenshots/phone.webp" alt="The hero on a phone, with the stacked headline, the pour and the Book a table button" width="28%">
+</p>
+
 ## Features
 
 - Opening counter that follows real image and font loading, then a hero pour video that plays once and holds on the full glass, with a **Book a table** button
@@ -58,7 +68,8 @@ leemo-cocktails/
 ├── TESTING.md          # Manual testing checklist
 └── docs/
     ├── requirements.md # Technical requirements and implementation
-    └── app-flow.md     # Page and interaction flow
+    ├── app-flow.md     # Page and interaction flow
+    └── screenshots/    # README images (hero, menu, drink dialog, phone)
 ```
 
 ## Edit the content
