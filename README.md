@@ -36,7 +36,7 @@ A responsive cocktail bar landing page with a cream-paper background, blue typog
 - GSAP 3.12.5 and ScrollTrigger 3.12.5, loaded from cdnjs
 - Lenis 1.1.13, loaded from unpkg
 - Instrument Serif and Lora, loaded from Google Fonts
-- Six local PNG images and inline SVG lemon artwork
+- Six local WebP cut-out images and inline SVG lemon artwork
 
 ## Run locally
 
@@ -58,12 +58,12 @@ leemo-cocktails/
 ├── hero-pour-original.mp4 # untouched 1080p source
 ├── img/
 │   ├── hero-pour-poster.jpg # hero still: the pour's last frame, shown before and instead of the video
-│   ├── 1.png           # Leemo Sunset
-│   ├── 2.png           # Burnt Orange Sour
-│   ├── 3.png           # Cucumber Martini
-│   ├── 4.png           # Mission Paloma
-│   ├── 5.png           # Midnight Old Fashioned
-│   └── 6.png           # Blue Hour
+│   ├── 1.webp          # Leemo Sunset
+│   ├── 2.webp          # Burnt Orange Sour
+│   ├── 3.webp          # Cucumber Martini
+│   ├── 4.webp          # Mission Paloma
+│   ├── 5.webp          # Midnight Old Fashioned
+│   └── 6.webp          # Blue Hour
 ├── README.md
 ├── TESTING.md          # Manual testing checklist
 └── docs/

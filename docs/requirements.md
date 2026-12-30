@@ -14,7 +14,7 @@ Use a modern browser with JavaScript, CSS Grid, Flexbox, custom properties, `cla
 | ScrollTrigger 3.12.5 | cdnjs.cloudflare.com | Scroll progress, section pinning, and animation refresh |
 | Lenis 1.1.13 | unpkg.com | Smooth scrolling and velocity/direction reporting |
 | Instrument Serif and Lora | fonts.googleapis.com and fonts.gstatic.com | Display and body typography |
-| `img/1.png` through `img/6.png` | Local project files | Cocktail photography |
+| `img/1.webp` through `img/6.webp` | Local project files | Cocktail photography |
 
 No npm packages, build scripts, server routes, API keys, or environment variables are configured. Local serving is useful for preview; deployment only needs static file hosting.
 
