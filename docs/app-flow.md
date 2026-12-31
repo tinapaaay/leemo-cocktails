@@ -24,7 +24,7 @@ Open page
   → Footer
 ```
 
-The header gives direct links to Menu, Ritual, Visit, and Book. The hero has its own **Book a table** button, and a floating Book button appears between the hero and the booking form (hidden over the menu). Its brand link returns to `#top`. With motion active, anchor clicks use Lenis scrolling if available and native smooth scrolling otherwise. In the early-return path, anchors use the browser's default behavior.
+The header gives direct links to Menu, Ritual, Visit, and Book. The hero has its own **Book a table** button, and a floating Book button appears between the hero and the booking form (hidden from Tonight's pour through the menu, over the quiz, and over the ritual on phones). Its brand link returns to `#top`. With motion active, anchor clicks use Lenis scrolling if available and native smooth scrolling otherwise. In the early-return path, anchors use the browser's default behavior.
 
 ## Menu browsing
 
@@ -42,7 +42,7 @@ Three questions (night, strength, taste) score the six drinks and show the best 
 
 ## Booking
 
-Every **Book a table** link scrolls to the booking form under Visit. Times follow the opening hours (Monday closed, last seating one hour before close, same-day times start 30 minutes from now). A valid submission shows a short loading state on the button, then a demo confirmation. Nothing is sent, reserved, or stored. Tables for six or more are asked to call; the phone number must be dialed manually.
+Every **Book a table** link scrolls to the booking form under Visit. Times follow the opening hours (Monday closed, last seating one hour before close, same-day times start 30 minutes from now), and the form opens on the first date that still has a seating. A valid submission shows a short loading state on the button, then a demo confirmation. Nothing is sent, reserved, or stored. Tables for six or more are asked to call; the phone number must be dialed manually.
 
 ## Scroll and pointer states
 

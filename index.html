@@ -482,7 +482,7 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
   <section class="ritual wrap" id="ritual" aria-label="How a Leemo drink is made">
     <div class="ritual-head">
       <h2>The <em>Ritual</em></h2>
-      <p>Every drink on the menu goes through the same four steps, in this order. It takes about ninety seconds from order to glass.</p>
+      <p>This is how we make a shaken drink, in four steps and always in this order. It takes about ninety seconds from order to glass.</p>
     </div>
     <div class="steps">
       <article class="step" style="--i:0;--sbg:var(--ink);--sfg:var(--paper)">
@@ -492,7 +492,7 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
       </article>
       <article class="step" style="--i:1;--sbg:var(--lemon);--sfg:var(--ink-deep)">
         <div class="step-num">02</div>
-        <div><span class="label">25 ml, every time</span><h3>Squeeze</h3><p>Lemons from the Carpinteria farmers' market, pressed when you order. Juice older than a few hours goes flat, so we don't keep any.</p></div>
+        <div><span class="label">A 15 ml measure</span><h3>Squeeze</h3><p>Lemons from the Carpinteria farmers' market, pressed when you order. Juice older than a few hours goes flat, so we don't keep any.</p></div>
         <div class="step-dim"></div>
       </article>
       <article class="step" style="--i:2;--sbg:var(--leaf);--sfg:var(--paper)">
@@ -549,7 +549,7 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
         <div class="field"><label for="b-date">Date</label><input id="b-date" name="date" type="date" required></div>
         <div class="field"><label for="b-time">Time</label><select id="b-time" name="time" required></select></div>
         <div class="field"><label for="b-party">Guests</label>
-          <select id="b-party" name="party"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          <select id="b-party" name="party"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
         <button class="btn" type="submit" data-magnet>Hold my table
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="book-msg" role="status" aria-live="polite"></p>
@@ -884,8 +884,19 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
 
   const now = new Date();
   dateIn.min = iso(now);
+  // bookable start times for a date, in minutes from midnight; today's start 30 minutes from now
+  const slotsFor = date => {
+    const h = HOURS[new Date(date + 'T12:00').getDay()];
+    if (!h) return [];
+    const t = new Date();
+    const from = date === iso(t) ? t.getHours() * 60 + t.getMinutes() + 30 : 0;
+    const out = [];
+    for (let m = h[0] * 60; m <= (h[1] - 1) * 60; m += 30) if (m >= from) out.push(m);
+    return out;
+  };
+  // open on the first date that still has a seating, so the form never starts on an error
   const first = new Date(now);
-  if (!HOURS[first.getDay()]) first.setDate(first.getDate() + 1);
+  while (!slotsFor(iso(first)).length) first.setDate(first.getDate() + 1);
   dateIn.value = iso(first);
 
   function fillTimes() {
@@ -893,18 +904,12 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
     timeSel.innerHTML = '';
     if (!dateIn.value) { timeSel.disabled = true; return; }
     const d = new Date(dateIn.value + 'T12:00');
-    const h = HOURS[d.getDay()];
-    if (!h) {
+    if (!HOURS[d.getDay()]) {
       timeSel.disabled = true;
       timeSel.innerHTML = '<option value="">Closed</option>';
       return say("We're closed on Mondays. Pick another day.", 'err');
     }
-    const today = dateIn.value === iso(new Date());
-    const nowMin = new Date().getHours() * 60 + new Date().getMinutes() + 30;
-    for (let m = h[0] * 60; m <= (h[1] - 1) * 60; m += 30) {
-      if (today && m < nowMin) continue;
-      timeSel.insertAdjacentHTML('beforeend', `<option value="${m}">${fmtTime(m)}</option>`);
-    }
+    for (const m of slotsFor(dateIn.value)) timeSel.insertAdjacentHTML('beforeend', `<option value="${m}">${fmtTime(m)}</option>`);
     if (!timeSel.options.length) {
       timeSel.disabled = true;
       timeSel.innerHTML = '<option value="">Full</option>';
@@ -1201,15 +1206,22 @@ html:not(.anim) .hero-shadow{transform:translateY(-50%) rotate(27deg)}
   });
 
   // floating "Book a table": visible after the hero, gone once the form is on screen
-  // (hidden over the menu, where it would cover card prices and the menu has its own button)
+  // hidden from the pour through the ritual heading, where it would cover progress dots, prices and copy;
+  // on phones it stays hidden through the ritual cards too. It also hides over the quiz, blue on blue
   const fab = document.querySelector('.book-fab');
-  let fabRange = false, inMenu = false;
+  const covering = new Set();
+  let fabRange = false;
   const fabSync = () => {
-    const on = fabRange && !inMenu;
+    const on = fabRange && !covering.size;
     fab.classList.toggle('show', on); fab.tabIndex = on ? 0 : -1; fab.toggleAttribute('aria-hidden', !on);
   };
   ScrollTrigger.create({ trigger: '.marquee', start: 'top 60%', endTrigger: '#book', end: 'top bottom', onToggle: s => { fabRange = s.isActive; fabSync(); } });
-  ScrollTrigger.create({ trigger: '.menu', start: 'top 80%', end: () => hz.scrollTrigger.end + innerHeight * .2, onToggle: s => { inMenu = s.isActive; fabSync(); } });
+  // one range per section: a single range spanning the pinned sections would end too early
+  const cover = (key, vars) => ScrollTrigger.create({ ...vars, onToggle: s => { s.isActive ? covering.add(key) : covering.delete(key); fabSync(); } });
+  cover('pour', { trigger: '.pour', start: 'top 95%', end: () => pourTl.scrollTrigger.end + innerHeight * .3 });
+  cover('menu', { trigger: '.menu', start: 'top 80%', end: () => hz.scrollTrigger.end + innerHeight * .2 });
+  cover('ritual', { trigger: '.ritual', start: 'top bottom', endTrigger: '.steps', end: () => matchMedia('(max-width:760px)').matches ? 'bottom 80%' : 'top 60%' });
+  cover('finder', { trigger: '.finder', start: 'top 92%', end: 'bottom 90%' });
 
   // footer wordmark rises
   gsap.from('.foot-word .ch', {

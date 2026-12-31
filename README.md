@@ -18,7 +18,7 @@ A responsive cocktail bar landing page with a cream-paper background, blue typog
 
 - Opening counter that follows real image and font loading, then a hero pour video that plays once and holds on the full glass, with a **Book a table** button
 - Fixed navigation linking to Menu, Ritual, Visit, and Book, plus a scroll progress line
-- A floating **Book a table** button between the hero and the booking form (hidden over the menu)
+- A floating **Book a table** button between the hero and the booking form (hidden from Tonight's pour through the menu, over the quiz, and over the ritual on phones)
 - Two scrolling marquees and a word-by-word manifesto reveal
 - **Tonight's pour**: a pinned showcase that steps through the six drinks with a name reel, counter, and color change
 - Six cocktail cards with images, ingredient measures, ABV, serving style, prices, and a **View** hint

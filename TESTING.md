@@ -22,8 +22,8 @@ Serve the project with Live Server or `python3 -m http.server 5500`, then open t
 - [ ] Vertical scrolling reveals all six menu cards and the menu-end link, then releases the menu pin.
 - [ ] The menu progress line follows the horizontal track.
 - [ ] Every Book a table control (hero, floating button, menu end, nav) reaches the booking form.
-- [ ] The floating Book button appears after the hero, hides over the menu, and hides once the booking form is on screen.
-- [ ] Booking: Monday shows Closed; Saturday times run 4 pm to midnight; a valid submission shows "Holding your table…" then a demo confirmation.
+- [ ] The floating Book button appears after the hero, hides from Tonight's pour through the menu and over the quiz (plus the ritual cards on phones), and hides once the booking form is on screen.
+- [ ] Booking: Monday shows Closed; after the last seating the form opens on the next open day with no error; guests stop at 5; Saturday times run 4 pm to midnight; a valid submission shows "Holding your table…" then a demo confirmation.
 - [ ] Tonight's pour steps through all six drinks, then releases the pin.
 - [ ] The quiz returns a drink after three answers; See the drink opens that drink's dialog; Start over resets.
 - [ ] Ritual panels stack in order, and Visit remains reachable after the final panel.

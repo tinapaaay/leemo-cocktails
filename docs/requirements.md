@@ -74,5 +74,5 @@ State is limited to in-memory animation values, pointer positions, and scroll po
 - Missing Lenis disables header scroll-state updates and velocity-driven marquee variation.
 - There is no pause control for the moving marquees; reduced motion skips their animation.
 - All cocktail images are eagerly loaded; there is no asset build or optimization pipeline.
-- The preparation story includes universal claims that do not match every individual recipe, such as every drink using 25 ml of lemon juice.
+- The ritual describes a house shaken drink; its mint and cane sugar do not appear in the listed recipes.
 - Business content, content rights, and browser behavior require review before a public business launch.
